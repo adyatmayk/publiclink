@@ -3,72 +3,265 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PublicLink by PT DAB</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <title>PublicLink VPN - DAB</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: #f4f7fb;
+      color: #333;
+    }
+
+    header.logo {
+      text-align: center;
+      padding: 1.5rem 1rem 1rem 1rem;
+    }
+
+    header.logo h1 {
+      font-size: 2.2rem;
+      margin: 0;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: linear-gradient(90deg, #0066cc, #00c6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header.logo svg {
+      width: 28px;
+      height: 28px;
+      fill: #0066cc;
+    }
+
+    header.logo p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .description {
+      max-width: 800px;
+      margin: 1.5rem auto;
+      text-align: center;
+      font-size: 1.05rem;
+      color: #444;
+      padding: 0 1rem;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #0066cc;
+      font-weight: bold;
+    }
+
+    .packages {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 220px;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: #0066cc;
+      font-weight: bold;
+    }
+
+    .card p {
+      margin-bottom: 1rem;
+    }
+
+    .card button {
+      background: #0066cc;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+
+    .card button:hover {
+      background: #004c99;
+    }
+
+    .order-form {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 420px;
+      margin: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: none;
+    }
+
+    .order-form.active {
+      display: block;
+    }
+
+    .order-form h2 {
+      margin-bottom: 1rem;
+      color: #0066cc;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .order-form form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .order-form label {
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+    }
+
+    .order-form input, 
+    .order-form button {
+      margin-bottom: 1rem;
+      padding: 0.7rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .order-form input:focus {
+      border-color: #0066cc;
+      outline: none;
+    }
+
+    .order-form button {
+      background: #00aaff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .order-form button:hover {
+      background: #0088cc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #f0f0f0;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
-  <!-- Header -->
-  <header class="header">
-    <div class="logo">
-      <!-- Ikon perisai dengan gembok -->
-      <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48">
-        <path d="M32 2L6 12v18c0 16 10.7 30.9 26 34 15.3-3.1 26-18 26-34V12L32 2z" 
-              fill="url(#grad1)" stroke="#0b3d91" stroke-width="2"/>
-        <path d="M32 26a6 6 0 016 6v6h-12v-6a6 6 0 016-6z" 
-              fill="#fff" stroke="#0b3d91" stroke-width="2"/>
-        <rect x="26" y="38" width="12" height="10" rx="2" ry="2" 
-              fill="#0b3d91"/>
-        <defs>
-          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:#00c6ff;stop-opacity:1"/>
-            <stop offset="100%" style="stop-color:#0072ff;stop-opacity:1"/>
-          </linearGradient>
-        </defs>
+  <header class="logo">
+    <h1>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 1C7 1 3 5 3 10v4c0 5 4 9 9 9s9-4 9-9v-4c0-5-4-9-9-9zm0 2c3.9 0 7 3.1 7 7v4c0 3.9-3.1 7-7 7s-7-3.1-7-7v-4c0-3.9 3.1-7 7-7zm-1 5v2H9v2h2v2h2v-2h2v-2h-2V8h-2z"/>
       </svg>
-      <div>
-        <h1>PublicLink</h1>
-        <p class="byline">by PT DAB</p>
-      </div>
-    </div>
+      PublicLink
+    </h1>
+    <p>by PT DAB</p>
   </header>
 
-  <!-- Deskripsi -->
   <section class="description">
-    <p>
-      <strong>PublicLink VPN</strong> adalah solusi akses aman untuk router dan jaringan yang
-      tidak dapat diakses langsung dari internet publik karena menggunakan IP private.
-      Dengan layanan ini, Anda tetap bisa terhubung dengan jaringan secara fleksibel, 
-      terenkripsi, dan handal.
-    </p>
+    <p>PublicLink VPN adalah solusi akses aman untuk <strong>router</strong> dan <strong>jaringan</strong> yang tidak dapat diakses secara langsung dari publik karena menggunakan <em>IP Private</em>. Dengan layanan ini, Anda dapat terhubung ke perangkat jaringan secara efisien, mudah, dan tetap terjaga keamanannya.</p>
   </section>
 
-  <!-- Paket -->
-  <section class="pricing">
-    <h2>Pilih Paket Layanan</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Free Trial</h3>
-        <p>Uji coba gratis selama 3 hari</p>
-        <button>Pilih</button>
+  <main>
+    <section>
+      <h2>Pilih Paket Anda</h2>
+      <div class="packages">
+        <div class="card">
+          <h3>Free Trial</h3>
+          <p>Gratis 3 hari</p>
+          <button class="choose-btn" data-package="Free Trial">Pilih Paket</button>
+        </div>
+        <div class="card">
+          <h3>Bulanan</h3>
+          <p>Rp 50.000 / bulan</p>
+          <button class="choose-btn" data-package="Bulanan">Pilih Paket</button>
+        </div>
+        <div class="card">
+          <h3>Tahunan</h3>
+          <p>Rp 500.000 / tahun</p>
+          <button class="choose-btn" data-package="Tahunan">Pilih Paket</button>
+        </div>
       </div>
-      <div class="card">
-        <h3>Bulanan</h3>
-        <p>IDR 50.000 / bulan</p>
-        <button>Pilih</button>
-      </div>
-      <div class="card">
-        <h3>Tahunan</h3>
-        <p>IDR 500.000 / tahun</p>
-        <button>Pilih</button>
-      </div>
-    </div>
-  </section>
+      <p style="text-align:center; color:#555; font-size:0.9rem;">Isi form di bawah setelah memilih paket.</p>
+    </section>
 
-  <!-- Footer -->
+    <section class="order-form" id="orderSection">
+      <h2>Form Order</h2>
+      <form id="orderForm">
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Nomor WhatsApp</label>
+        <input type="tel" id="wa" required placeholder="08123456789">
+
+        <input type="hidden" id="package">
+
+        <button type="submit">Pesan Sekarang</button>
+      </form>
+    </section>
+  </main>
+
   <footer>
-    <p>© 2025 PT DAB - PublicLink VPN</p>
+    <p>© 2025 PublicLink VPN - PT DAB</p>
   </footer>
+
+  <script>
+    document.querySelectorAll('.choose-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const pkg = this.getAttribute('data-package');
+        document.getElementById('package').value = pkg;
+        document.getElementById('orderSection').classList.add('active');
+        document.getElementById('orderSection').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const email = document.getElementById('email').value;
+      const wa = document.getElementById('wa').value;
+      const pkg = document.getElementById('package').value;
+
+      if (!pkg) {
+        alert('Silakan pilih paket dulu.');
+        return;
+      }
+
+      const adminNumber = '6281234567890'; 
+      const message = `Halo, saya mau pesan PublicLink VPN.\nPaket: ${pkg}\nEmail: ${email}\nWA: ${wa}`;
+      const url = `https://wa.me/${adminNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    });
+  </script>
 </body>
 </html>
+
